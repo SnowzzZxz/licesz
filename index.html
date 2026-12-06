@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Redirecionando...</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Karla', sans-serif;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* MESMO FUNDO DA PÁGINA DA ALICE */
+        #page-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image: url('https://i.imgur.com/qV4RCer.jpeg');
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%) blur(15px) brightness(0.6);
+            transform: scale(1.1);
+        }
+
+        #wrapper {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 20px;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Card de vidro */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px 24px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ÍCONE DE ESCUDO */
+        .icon-svg {
+            width: 65px;
+            height: 65px;
+            margin-bottom: 15px;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .instructions {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .step-number {
+            background: #ffffff;
+            color: #1a1a1a;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .btn-continue {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.2s ease, background 0.2s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .btn-continue:hover {
+            transform: translateY(-3px);
+            background: #ffffff;
+        }
+
+        /* ANIMAÇÃO DA SETA APONTANDO PARA CIMA */
+        .arrow-container {
+            position: fixed;
+            top: 10px;
+            right: 40px;
+            z-index: 100;
+            width: 80px;
+            height: 120px;
+            pointer-events: none;
+            animation: bounceUp 1.2s infinite alternate;
+        }
+
+        .arrow-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+            transform: rotate(20deg);
+        }
+
+        @keyframes bounceUp {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+
+        .arrow-head {
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-bg"></div>
+
+    <!-- SETA APONTANDO PARA OS 3 PONTINHOS -->
+    <div class="arrow-container">
+        <svg class="arrow-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 8 22 Q 8 10 15 4" />
+            <polyline class="arrow-head" points="10 5 15 4 16 9" />
+        </svg>
+    </div>
+
+    <div id="wrapper">
+        <div class="card">
+            
+            <svg class="icon-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+            </svg>
+
+            <h1>Verificação de Segurança</h1>
+            <p>Para acessar o conteúdo com segurança, use o <strong>navegador do seu celular</strong>.</p>
+
+            <div class="instructions">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <span>Toque nos <strong>3 pontinhos</strong> no canto superior direito.</span>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <span>Selecione <strong>"Abrir no navegador"</strong> (Chrome/Safari).</span>
+                </div>
+            </div>
+
+            <!-- BOTÃO QUE VAI PARA O LICESEZ -->
+            <a href="https://licesez.vercel.app/" class="btn-continue">Não foi redirecionado? Clique aqui</a>
+        </div>
+    </div>
+
+    <script>
+        // Redireciona automaticamente após 5 segundos para o licesez
+        setTimeout(() => {
+            window.location.href = 'https://licesez.vercel.app/';
+        }, 5000);
+    </script>
+
+</body>
+</html>
